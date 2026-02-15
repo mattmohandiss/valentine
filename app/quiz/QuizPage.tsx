@@ -2,7 +2,6 @@
 import React, { useEffect, useState } from 'react'
 import { QUESTIONS } from './data/questions'
 import Question from './components/Question'
-import Results from './components/Results'
 
 const STORAGE_KEY = 'valentine-quiz-answers'
 
@@ -35,53 +34,43 @@ export default function QuizPage() {
     localStorage.removeItem(STORAGE_KEY)
   }
 
-  if (finished) return <Results questions={QUESTIONS} answers={answers} onRestart={restart} />
-
   const q = QUESTIONS[index]
 
-  // auto-advance when selecting an MC answer
-  useEffect(() => {
-    // noop - handled per-answer in Question if desired
-  }, [])
-
+  // auto-advance when selecting an MC answer; if on the last question, finish
   useEffect(() => {
     const handler = () => {
-      // small delay so the UI updates before advancing
       setTimeout(() => {
-        setIndex(i => Math.min(QUESTIONS.length - 1, i + 1))
-      }, 220)
+        setIndex(i => {
+          if (i >= QUESTIONS.length - 1) {
+            setFinished(true)
+            return i
+          }
+          return i + 1
+        })
+      }, 200)
     }
     window.addEventListener('mc-selected', handler)
     return () => window.removeEventListener('mc-selected', handler)
   }, [])
 
-  return (
-    <div className="quiz-root bg-white p-6 rounded-xl shadow-lg">
-      <header className="mb-4">
-        <h1 className="text-3xl font-bold">Valentine's Quiz</h1>
-        <p className="text-sm text-gray-600">Sweet, a little funny, all about us.</p>
-      </header>
+  if (finished) {
+    const total = QUESTIONS.length
+    const score = QUESTIONS.reduce((s, q) => s + ((answers[q.id] && Number(answers[q.id]) === Number(q.correct)) ? 1 : 0), 0)
+    return (
+      <div className="min-h-[60vh] flex items-center justify-center">
+        <div className="text-center">
+          <div className="text-6xl mb-4 animate-pulse">❤️</div>
+          <div className="text-lg">Thanks, Lauren — you scored {score}/{total}</div>
+        </div>
+      </div>
+    )
+  }
 
-      <div className="mb-4">
-        <div className="text-sm mb-2">Question {index + 1} / {QUESTIONS.length}</div>
+  return (
+    <div className="min-h-[60vh] flex items-center justify-center bg-gradient-to-b from-pink-50 via-white to-pink-100">
+      <div className="w-full max-w-xl p-6 rounded-xl shadow-lg bg-white/70 backdrop-blur-sm">
         <Question question={q} value={answers[q.id] ?? ''} onChange={handleChange} />
       </div>
-
-      <footer className="flex items-center justify-between">
-        <div className="flex gap-2">
-          <button onClick={prev} disabled={index === 0} className="px-3 py-2 rounded border">Prev</button>
-          {index < QUESTIONS.length - 1 ? (
-            <button onClick={next} className="px-3 py-2 rounded bg-pink-100">Next</button>
-          ) : (
-            <button onClick={submit} className="px-3 py-2 rounded bg-pink-500 text-white">Submit</button>
-          )}
-        </div>
-
-        <div className="text-sm text-gray-500">
-          <button onClick={() => { localStorage.setItem(STORAGE_KEY, JSON.stringify(answers)); alert('Saved!') }} className="underline">Save</button>
-          <button onClick={restart} className="ml-3 underline">Clear</button>
-        </div>
-      </footer>
     </div>
   )
 }
