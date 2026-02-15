@@ -9,6 +9,8 @@
   --v-option: #2b2b2b;   /* strong readable color for options */
   --v-option-border: rgba(130,40,80,0.12);
   --v-option-selected-bg: #ffe7f0;
+  --font-heading: var(--font-poppins);
+  --font-body: var(--font-geist-sans);
 }
 
 @theme inline {
@@ -28,8 +30,13 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Inter, Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
+
+h1,h2,h3,h4 { font-family: var(--font-heading), system-ui, sans-serif }
+.quiz-question h2 { font-family: var(--font-heading), system-ui, sans-serif }
 
 /* Quiz styles */
 .quiz-root { max-width: 760px; }
