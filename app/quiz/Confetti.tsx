@@ -31,34 +31,52 @@ export default function Confetti({ onDone }: { onDone?: () => void }) {
     }
 
     let raf = 0
-    let t0 = performance.now()
+    let stopping = false
+    // draw loop
     function draw() {
       ctx.clearRect(0, 0, window.innerWidth, window.innerHeight)
       for (const p of pieces) {
-        p.x += p.vx
-        p.y += p.vy
-        p.vy += 0.08
-        p.r += 0.1
+        if (!p.done) {
+          p.x += p.vx
+          p.y += p.vy
+          p.vy += 0.08
+          p.r += 0.1
+        }
         ctx.save()
         ctx.translate(p.x, p.y)
         ctx.rotate(p.r)
         ctx.fillStyle = p.color
         ctx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * 1.6)
         ctx.restore()
+
         if (p.y > window.innerHeight + 50) {
-          p.y = -10
-          p.x = Math.random() * window.innerWidth
-          p.vy = Math.random() * 4 + 2
+          if (!stopping) {
+            // recycle while we're in the initial burst period
+            p.y = -10
+            p.x = Math.random() * window.innerWidth
+            p.vy = Math.random() * 4 + 2
+          } else {
+            // mark as finished so it no longer moves
+            p.done = true
+          }
         }
       }
+
+      // if we are stopping and all pieces have settled beyond the bottom, finish
+      if (stopping && pieces.every((p) => p.done || p.y > window.innerHeight + 200)) {
+        if (onDone) onDone()
+        return
+      }
+
       raf = requestAnimationFrame(draw)
     }
+
     raf = requestAnimationFrame(draw)
 
+    // after the burst duration, stop recycling pieces so they fall off-screen
     const timer = setTimeout(() => {
-      cancelAnimationFrame(raf)
-      if (onDone) onDone()
-    }, 2600)
+      stopping = true
+    }, 1200)
 
     return () => {
       cancelAnimationFrame(raf)
