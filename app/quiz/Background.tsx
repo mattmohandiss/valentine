@@ -8,10 +8,18 @@ export default function Background() {
     if (typeof window === 'undefined') return
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
-    const canvas = ref.current!
-    const ctx = canvas.getContext('2d')!
-    let w = (canvas.width = window.innerWidth)
-    let h = (canvas.height = window.innerHeight)
+    const canvasEl = ref.current!
+    const ctx2 = canvasEl.getContext('2d')!
+
+    const dpr = Math.max(1, window.devicePixelRatio || 1)
+    let w = window.innerWidth
+    let h = window.innerHeight
+    canvasEl.style.width = w + 'px'
+    canvasEl.style.height = h + 'px'
+    canvasEl.width = Math.floor(w * dpr)
+    canvasEl.height = Math.floor(h * dpr)
+    // ensure correct scaling for high-DPI displays
+    ctx2.setTransform(dpr, 0, 0, dpr, 0, 0)
 
     const hearts: Array<any> = []
 
@@ -37,8 +45,14 @@ export default function Background() {
     for (let i = 0; i < 18; i++) makeHeart()
 
     function onResize() {
-      w = canvas.width = window.innerWidth
-      h = canvas.height = window.innerHeight
+      w = window.innerWidth
+      h = window.innerHeight
+      canvasEl.style.width = w + 'px'
+      canvasEl.style.height = h + 'px'
+      canvasEl.width = Math.floor(w * dpr)
+      canvasEl.height = Math.floor(h * dpr)
+      // reset transform for new size
+      ctx2.setTransform(dpr, 0, 0, dpr, 0, 0)
     }
     window.addEventListener('resize', onResize)
 
@@ -64,6 +78,7 @@ export default function Background() {
 
     let raf = 0
     function render() {
+      const ctx = ctx2
       ctx.clearRect(0, 0, w, h)
       // subtle gradient background overlay
       const g = ctx.createLinearGradient(0, 0, w, h)
@@ -79,7 +94,7 @@ export default function Background() {
         p.rot += p.vr
         p.alpha -= 0.0008
 
-        const color = `hsl(${p.hue} 85% 65%)`
+        const color = `hsl(${p.hue}, 85%, 65%)`
         drawHeart(ctx, p.x, p.y, p.s, color, Math.max(0, p.alpha), p.rot)
 
         if (p.y < -60 || p.alpha <= 0) {
@@ -89,7 +104,7 @@ export default function Background() {
       }
 
       if (hearts.length < 20 && Math.random() > 0.96) makeHeart()
-      raf = requestAnimationFrame(render)
+    raf = requestAnimationFrame(render)
     }
 
     raf = requestAnimationFrame(render)
@@ -100,5 +115,5 @@ export default function Background() {
     }
   }, [])
 
-  return <canvas ref={ref} className="bg-canvas fixed inset-0 -z-10 pointer-events-none" />
+  return <canvas ref={ref} className="bg-canvas fixed inset-0 z-0 pointer-events-none" />
 }
