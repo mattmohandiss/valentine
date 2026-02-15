@@ -9,6 +9,10 @@ export default function QuizPage() {
   const [index, setIndex] = useState(0)
   const [answers, setAnswers] = useState<Record<string,string>>({})
   const [finished, setFinished] = useState(false)
+  const [showValentine, setShowValentine] = useState(false)
+  const [valAccepted, setValAccepted] = useState(false)
+  const [noVisible, setNoVisible] = useState(true)
+  const [noTransform, setNoTransform] = useState('translateX(0px)')
 
   useEffect(() => {
     const saved = localStorage.getItem(STORAGE_KEY)
@@ -53,21 +57,73 @@ export default function QuizPage() {
     return () => window.removeEventListener('mc-selected', handler)
   }, [])
 
-  if (finished) {
+  if (finished && !showValentine) {
     const total = QUESTIONS.length
     const score = QUESTIONS.reduce((s, q) => s + ((answers[q.id] && Number(answers[q.id]) === Number(q.correct)) ? 1 : 0), 0)
     return (
       <div className="min-h-[60vh] flex items-center justify-center">
         <div className="text-center">
           <div className="text-6xl mb-4 animate-pulse">❤️</div>
-          <div className="text-lg">Thanks, Lauren — you scored {score}/{total}</div>
+          <div className="text-lg">Thanks — you scored {score}/{total}</div>
           <div className="mt-6">
             <button
-              onClick={() => { window.location.href = '/valentine' }}
+              onClick={() => setShowValentine(true)}
               className="px-5 py-2 rounded-full bg-pink-500 text-white shadow-md"
             >
               Continue
             </button>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  if (showValentine) {
+    if (valAccepted) {
+      return (
+        <div className="min-h-[60vh] flex items-center justify-center">
+          <div className="text-center">
+            <div className="text-6xl mb-6">YAY!!!</div>
+            <button
+              onClick={() => {
+                // restart quiz
+                setShowValentine(false)
+                setValAccepted(false)
+                restart()
+              }}
+              className="px-5 py-3 bg-pink-500 text-white rounded-full"
+            >
+              Back to start
+            </button>
+          </div>
+        </div>
+      )
+    }
+
+    return (
+      <div className="min-h-[60vh] flex items-center justify-center">
+        <div className="w-full max-w-md p-6 bg-white/90 rounded-xl text-center shadow-lg relative">
+          <h1 className="text-2xl font-semibold mb-6">Will you be my Valentine?</h1>
+          <div className="flex items-center justify-center gap-6">
+            <button onClick={() => setValAccepted(true)} className="px-6 py-3 bg-pink-500 text-white rounded-full">Yes</button>
+
+            {noVisible && (
+              <button
+                onMouseEnter={(e) => {
+                  // move button randomly within the card width
+                  const parent = (e.currentTarget as HTMLElement).closest('.w-full.max-w-md') as HTMLElement | null
+                  const bw = parent ? parent.clientWidth : 320
+                  const left = Math.max(0, Math.floor(Math.random() * (bw - 120)))
+                  setNoTransform(`translateX(${left}px)`)
+                  ;(e.currentTarget as HTMLElement).style.transform = `translateX(${left}px)`
+                }}
+                onClick={() => setNoVisible(false)}
+                className="px-6 py-3 bg-gray-200 text-gray-800 rounded-full transition-transform"
+                style={{ transform: noTransform }}
+              >
+                No
+              </button>
+            )}
           </div>
         </div>
       </div>
