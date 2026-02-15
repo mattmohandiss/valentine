@@ -80,3 +80,12 @@ body { background-image: radial-gradient(circle at 10% 10%, rgba(255,105,180,0.0
 @keyframes pulse { 0% { transform: scale(1) } 50% { transform: scale(1.03) } 100% { transform: scale(1) } }
 
 .bg-canvas { mix-blend-mode: screen; opacity: 0.85 }
+
+/* Note animation for YAY message */
+.note-animate {
+  animation: fadeSlide 600ms cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

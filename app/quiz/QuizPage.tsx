@@ -140,18 +140,19 @@ export default function QuizPage() {
           <Confetti onDone={() => { /* no-op */ }} />
           <div className="min-h-[60vh] flex items-center justify-center">
             <div className="text-center">
-              <div className="text-6xl mb-6">YAY!!!</div>
-              <button
-                onClick={() => {
-                  // restart quiz
-                  setShowValentine(false)
-                  setValAccepted(false)
-                  restart()
-                }}
-                className="px-5 py-3 bg-pink-500 text-white rounded-full"
-              >
-                Back to start
-              </button>
+            <div className="text-6xl mb-6">YAY!!!</div>
+            <p className="note-animate mt-4 mb-6 max-w-md mx-auto text-sm text-gray-700">Lauren — you make every day an adventure. From Park City lifts to Durham walks (and Ollie’s questionable timing), I love our little rituals and the big surprises. I can’t wait for Copenhagen and everything ahead. All my love, Matt.</p>
+            <button
+              onClick={() => {
+                // restart quiz
+                setShowValentine(false)
+                setValAccepted(false)
+                restart()
+              }}
+              className="px-5 py-3 bg-pink-500 text-white rounded-full"
+            >
+              Back to start
+            </button>
             </div>
           </div>
         </div>
