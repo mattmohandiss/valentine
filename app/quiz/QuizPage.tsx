@@ -16,6 +16,7 @@ export default function QuizPage() {
   const [noTransform, setNoTransform] = useState('translateX(0px)')
   const noRef = useRef<HTMLButtonElement | null>(null)
   const animRef = useRef({ tx: 0, ty: 0, vx: 0, vy: 0 })
+  const [started, setStarted] = useState(false)
 
   useEffect(() => {
     const saved = localStorage.getItem(STORAGE_KEY)
@@ -39,6 +40,12 @@ export default function QuizPage() {
     setIndex(0)
     setFinished(false)
     localStorage.removeItem(STORAGE_KEY)
+  }
+
+  const restartBeforeStart = () => {
+    // clear any previous progress and begin
+    restart()
+    setStarted(true)
   }
 
   const q = QUESTIONS[index]
@@ -221,11 +228,39 @@ export default function QuizPage() {
     )
   }
 
-  return (
-    <div className="min-h-[60vh] flex items-center justify-center bg-gradient-to-b from-pink-50 via-white to-pink-100">
-        <div className="w-full max-w-xl p-6 rounded-xl shadow-lg bg-white/70 backdrop-blur-sm">
-          <Question question={q} value={answers[q.id] ?? ''} onChange={handleChange} map={optionMap} />
+  if (!started) {
+    return (
+      <div className="min-h-[60vh] flex items-center justify-center bg-gradient-to-b from-pink-50 via-white to-pink-100">
+        <div className="w-full max-w-xl p-8 rounded-2xl shadow-lg bg-white/80 backdrop-blur-sm text-center">
+          <div className="text-6xl mb-2">❤️</div>
+          <h1 className="text-3xl font-semibold mb-3">For you my love</h1>
+          <p className="mb-6 text-gray-600">A little quiz — sweet, silly, and all about us.</p>
+
+          <div className="flex justify-center gap-4">
+            <button
+              onClick={() => restartBeforeStart()}
+              className="px-6 py-3 bg-pink-500 text-white rounded-full shadow-md"
+            >
+              Start
+            </button>
+
+            <button
+              onClick={() => setStarted(true)}
+              className="px-4 py-2 border rounded-full text-sm text-gray-700"
+            >
+              Resume
+            </button>
+          </div>
         </div>
       </div>
+    )
+  }
+
+  return (
+    <div className="min-h-[60vh] flex items-center justify-center bg-gradient-to-b from-pink-50 via-white to-pink-100">
+      <div className="w-full max-w-xl p-6 rounded-xl shadow-lg bg-white/70 backdrop-blur-sm">
+        <Question question={q} value={answers[q.id] ?? ''} onChange={handleChange} map={optionMap} />
+      </div>
+    </div>
   )
 }
