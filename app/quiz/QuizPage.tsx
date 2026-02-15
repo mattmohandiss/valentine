@@ -1,5 +1,5 @@
 "use client"
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState, useRef } from 'react'
 import { QUESTIONS } from './data/questions'
 import Question from './components/Question'
 import Confetti from './Confetti'
@@ -14,6 +14,8 @@ export default function QuizPage() {
   const [valAccepted, setValAccepted] = useState(false)
   const [noVisible, setNoVisible] = useState(true)
   const [noTransform, setNoTransform] = useState('translateX(0px)')
+  const noRef = useRef<HTMLButtonElement | null>(null)
+  const animRef = useRef({ tx: 0, ty: 0, vx: 0, vy: 0 })
 
   useEffect(() => {
     const saved = localStorage.getItem(STORAGE_KEY)
@@ -58,6 +60,45 @@ export default function QuizPage() {
     return () => window.removeEventListener('mc-selected', handler)
   }, [])
 
+  // animation loop for evasive No button
+  useEffect(() => {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let raf = 0
+    const friction = 0.82
+    const maxOffset = 140
+
+    function step() {
+      const s = animRef.current
+      // apply velocity
+      s.tx += s.vx
+      s.ty += s.vy
+
+      // clamp
+      s.tx = Math.max(-maxOffset, Math.min(maxOffset, s.tx))
+      s.ty = Math.max(-maxOffset, Math.min(maxOffset, s.ty))
+
+      // apply to DOM
+      if (noRef.current) {
+        noRef.current.style.transform = `translate(${s.tx}px, ${s.ty}px)`
+      }
+
+      // decay velocities
+      s.vx *= friction
+      s.vy *= friction
+
+      // small spring back force when near rest
+      if (Math.abs(s.vx) < 0.01 && Math.abs(s.vy) < 0.01) {
+        s.vx += -s.tx * 0.06
+        s.vy += -s.ty * 0.06
+      }
+
+      raf = requestAnimationFrame(step)
+    }
+
+    raf = requestAnimationFrame(step)
+    return () => cancelAnimationFrame(raf)
+  }, [])
+
   if (finished && !showValentine) {
     const total = QUESTIONS.length
     const score = QUESTIONS.reduce((s, q) => s + ((answers[q.id] && Number(answers[q.id]) === Number(q.correct)) ? 1 : 0), 0)
@@ -79,7 +120,7 @@ export default function QuizPage() {
     )
   }
 
-  if (showValentine) {
+    if (showValentine) {
     if (valAccepted) {
       return (
         <div className="relative">
@@ -106,24 +147,51 @@ export default function QuizPage() {
 
     return (
       <div className="min-h-[60vh] flex items-center justify-center">
-        <div className="w-full max-w-md p-6 bg-white/90 rounded-xl text-center shadow-lg relative">
+        <div
+          className="w-full max-w-md p-6 bg-white/90 rounded-xl text-center shadow-lg relative"
+          onMouseMove={(e) => {
+            // handle card-level mouse movement for the No-button dodge
+            if (!noVisible) return
+            if (!noRef.current) return
+            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+            const btn = noRef.current
+            const rect = btn.getBoundingClientRect()
+            const cx = rect.left + rect.width / 2
+            const cy = rect.top + rect.height / 2
+            const dx = (e as React.MouseEvent).clientX - cx
+            const dy = (e as React.MouseEvent).clientY - cy
+            const dist = Math.hypot(dx, dy)
+            const triggerRadius = 120
+
+            const s = animRef.current
+            if (dist < triggerRadius) {
+              const strength = (1 - dist / triggerRadius) * 1.6
+              const vx = (-dx / Math.max(dist, 8)) * 18 * strength
+              const vy = (-dy / Math.max(dist, 8)) * 12 * strength
+              s.vx += vx
+              s.vy += vy
+            } else {
+              // gentle return to center
+              s.vx += -s.tx * 0.06
+              s.vy += -s.ty * 0.06
+            }
+          }}
+        >
           <h1 className="text-2xl font-semibold mb-6">Will you be my Valentine?</h1>
           <div className="flex items-center justify-center gap-6">
             <button onClick={() => setValAccepted(true)} className="px-6 py-3 bg-pink-500 text-white rounded-full">Yes</button>
 
             {noVisible && (
               <button
-                onMouseEnter={(e) => {
-                  // move button randomly within the card width
-                  const parent = (e.currentTarget as HTMLElement).closest('.w-full.max-w-md') as HTMLElement | null
-                  const bw = parent ? parent.clientWidth : 320
-                  const left = Math.max(0, Math.floor(Math.random() * (bw - 120)))
-                  setNoTransform(`translateX(${left}px)`)
-                  ;(e.currentTarget as HTMLElement).style.transform = `translateX(${left}px)`
+                ref={noRef}
+                onClick={() => {
+                  setNoVisible(false)
+                  // clear any transform
+                  if (noRef.current) noRef.current.style.transform = ''
                 }}
-                onClick={() => setNoVisible(false)}
                 className="px-6 py-3 bg-gray-200 text-gray-800 rounded-full transition-transform"
-                style={{ transform: noTransform }}
+                style={{ transform: `translate(${animRef.current.tx}px, ${animRef.current.ty}px)` }}
               >
                 No
               </button>
