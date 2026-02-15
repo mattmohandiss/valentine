@@ -12,9 +12,7 @@ export default function Valentine() {
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
           <div className="text-6xl mb-6">YAY!!!</div>
-          <Link href="/">
-            <a className="px-5 py-3 bg-pink-500 text-white rounded-full">Back to start</a>
-          </Link>
+          <Link href="/" className="px-5 py-3 bg-pink-500 text-white rounded-full">Back to start</Link>
         </div>
       </div>
     )
