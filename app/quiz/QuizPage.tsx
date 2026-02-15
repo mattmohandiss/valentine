@@ -141,7 +141,11 @@ export default function QuizPage() {
           <div className="min-h-[60vh] flex items-center justify-center">
             <div className="text-center">
             <div className="text-6xl mb-6">YAY!!!</div>
-            <p className="note-animate mt-4 mb-6 max-w-md mx-auto text-sm text-gray-700">Lauren — you make every day an adventure. From Park City lifts to Durham walks (and Ollie’s questionable timing), I love our little rituals and the big surprises. I can’t wait for Copenhagen and everything ahead. All my love, Matt.</p>
+            <div className="note-animate mt-4 mb-6 max-w-md mx-auto text-sm text-gray-700 text-left">
+              <p className="note-greeting mb-2">Lauren,</p>
+              <p className="note-body">Happy Valentine's day. I love you! You make every day an adventure and I'm so glad to be married to you. From Park City to Copenhagen, I enjoy every moment we get to be together. This is our first Valentine's Day as a married couple and I can't help but feeling so lucky that I am here in this moment with you. You give me the strength to get up every morning and face the day ahead knowing that no matter what happens I get to end it in your arms. I want to give you the world and I promise I will spend the rest of my life trying to make that happen. I can’t wait for everything this life has in store for us.</p>
+              <p className="note-sign mt-3">All my love,<br/>Matt</p>
+            </div>
             <button
               onClick={() => {
                 // restart quiz
