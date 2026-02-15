@@ -61,6 +61,14 @@ export default function QuizPage() {
         <div className="text-center">
           <div className="text-6xl mb-4 animate-pulse">❤️</div>
           <div className="text-lg">Thanks, Lauren — you scored {score}/{total}</div>
+          <div className="mt-6">
+            <button
+              onClick={() => { window.location.href = '/valentine' }}
+              className="px-5 py-2 rounded-full bg-pink-500 text-white shadow-md"
+            >
+              Continue
+            </button>
+          </div>
         </div>
       </div>
     )
