@@ -153,17 +153,18 @@ export default function QuizPage() {
               <p className="note-body">Happy Valentine's day. I love you! You make every day an adventure and I'm so glad to be married to you. From Park City to Copenhagen, I enjoy every moment we get to be together. This is our first Valentine's Day as a married couple and I can't help but feeling so lucky that I am here in this moment with you. You give me the strength to get up every morning and face the day ahead knowing that no matter what happens I get to end it in your arms. I want to give you the world and I promise I will spend the rest of my life trying to make that happen. I can’t wait for everything this life has in store for us.</p>
               <p className="note-sign mt-3">All my love,<br/>Matt</p>
             </div>
-            <button
-              onClick={() => {
-                // restart quiz
-                setShowValentine(false)
-                setValAccepted(false)
-                restart()
-              }}
-              className="px-5 py-3 bg-pink-500 text-white rounded-full"
-            >
-              Back to start
-            </button>
+              <button
+                onClick={() => {
+                  // go back to intro landing ('For you my love')
+                  restart()
+                  setShowValentine(false)
+                  setValAccepted(false)
+                  setStarted(false)
+                }}
+                className="px-5 py-3 bg-pink-500 text-white rounded-full"
+              >
+                Back to start
+              </button>
             </div>
           </div>
         </div>
@@ -234,7 +235,6 @@ export default function QuizPage() {
         <div className="w-full max-w-xl p-8 rounded-2xl shadow-lg bg-white/80 backdrop-blur-sm text-center">
           <div className="text-6xl mb-2">❤️</div>
           <h1 className="text-3xl font-semibold mb-3">For you my love</h1>
-          <p className="mb-6 text-gray-600">A little quiz — sweet, silly, and all about us.</p>
 
           <div className="flex justify-center gap-4">
             <button
@@ -244,12 +244,7 @@ export default function QuizPage() {
               Start
             </button>
 
-            <button
-              onClick={() => setStarted(true)}
-              className="px-4 py-2 border rounded-full text-sm text-gray-700"
-            >
-              Resume
-            </button>
+
           </div>
         </div>
       </div>
