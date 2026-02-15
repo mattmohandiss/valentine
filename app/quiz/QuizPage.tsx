@@ -64,8 +64,8 @@ export default function QuizPage() {
   useEffect(() => {
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     let raf = 0
-    const friction = 0.82
-    const maxOffset = 140
+    const friction = 0.9
+    const maxOffset = 100
 
     function step() {
       const s = animRef.current
@@ -86,10 +86,10 @@ export default function QuizPage() {
       s.vx *= friction
       s.vy *= friction
 
-      // small spring back force when near rest
-      if (Math.abs(s.vx) < 0.01 && Math.abs(s.vy) < 0.01) {
-        s.vx += -s.tx * 0.06
-        s.vy += -s.ty * 0.06
+      // small spring back force when near rest (helps settle)
+      if (Math.abs(s.vx) < 0.02 && Math.abs(s.vy) < 0.02) {
+        s.vx += -s.tx * 0.10
+        s.vy += -s.ty * 0.10
       }
 
       raf = requestAnimationFrame(step)
@@ -166,15 +166,16 @@ export default function QuizPage() {
 
             const s = animRef.current
             if (dist < triggerRadius) {
-              const strength = (1 - dist / triggerRadius) * 1.6
-              const vx = (-dx / Math.max(dist, 8)) * 18 * strength
-              const vy = (-dy / Math.max(dist, 8)) * 12 * strength
+              // softer dodge: smaller push and gentler motion
+              const strength = (1 - dist / triggerRadius) * 1.0
+              const vx = (-dx / Math.max(dist, 8)) * 8 * strength
+              const vy = (-dy / Math.max(dist, 8)) * 6 * strength
               s.vx += vx
               s.vy += vy
             } else {
-              // gentle return to center
-              s.vx += -s.tx * 0.06
-              s.vy += -s.ty * 0.06
+              // gentle return to center (slightly stronger to settle)
+              s.vx += -s.tx * 0.10
+              s.vy += -s.ty * 0.10
             }
           }}
         >
