@@ -32,11 +32,12 @@ export default function Question({ question, value, onChange, map }: Props) {
         <div className="grid gap-3">
           {displayOrder.map((origIdx) => {
             const label = question.choices![origIdx]
-            const selected = String(origIdx) === value
+            const selected = typeof value === 'string' && value !== '' && String(origIdx) === value
             return (
               <button
                 key={origIdx}
                 onClick={() => handleSelect(origIdx)}
+                aria-pressed={selected}
                 className={`w-full p-3 text-left rounded-md border transition-colors focus:outline-none text-sm ${selected ? 'bg-pink-200 border-pink-400' : 'bg-white border-gray-200'}`}
               >
                 {label}
