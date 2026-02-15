@@ -12,6 +12,11 @@ type Props = {
 export default function Question({ question, value, onChange }: Props) {
   const handleMC = (idx: number) => {
     onChange(question.id, String(idx))
+    // auto-advance after a short delay so the choice registers visually
+    const el = document.getElementById(question.id)
+    if (el) el.focus()
+    const ev = new CustomEvent('mc-selected')
+    window.dispatchEvent(ev)
   }
 
   return (

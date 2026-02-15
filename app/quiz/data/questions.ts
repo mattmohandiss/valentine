@@ -8,16 +8,68 @@ export type Question = {
 }
 
 export const QUESTIONS: Question[] = [
-  { id: "q1", type: "mc", prompt: "Where did we first meet?", choices: ["At my apartment", "Coffee shop", "Friend’s party", "That ‘what just happened?’ moment"], correct: 0 },
-  { id: "q2", type: "mc", prompt: "What treat do we always reach for together?", choices: ["Stroopwafels", "Ice cream", "Late-night pizza", "Chocolate"], correct: 0 },
-  { id: "q3", type: "fill", prompt: "Finish this: 'I love you more than _____.'" },
-  { id: "q4", type: "mc", prompt: "Which song feels like 'our' song?", choices: ["In Spite of Ourselves", "Other song A", "Other song B", "We don't need a song"], correct: 0 },
-  { id: "q5", type: "mc", prompt: "Which tiny quirk of ours is the funniest?", choices: ["Setting alarms for not-even numbers", "Talking with dramatic voices", "Making up ridiculous scores for everything", "Sneaking dessert"], correct: 0 },
-  { id: "q6", type: "mc", prompt: "Which city memory do we keep replaying?", choices: ["Amsterdam", "Place B", "Place C", "Our perfect staycation"], correct: 0 },
-  { id: "q7", type: "mc", prompt: "Our most unexpectedly delightful date was:", choices: ["The Happiness Museum", "A random roadside stop", "Mini-golf and fries", "Blanket fort + movie"], correct: 0 },
-  { id: "q8", type: "mc", prompt: "Which pet name makes me melt (and laugh)?", choices: ["Ratty-Bo-Peep", "Other nickname", "Babe", "Sweetie"], correct: 0 },
-  { id: "q9", type: "short", prompt: "What's the one little thing we do that always turns a bad day around?" },
-  { id: "q10", type: "mc", prompt: "If our relationship had one superpower, which would it be?", choices: ["Always pick the best movie", "Pause time for cuddles", "Make chores disappear", "Always find the keys"], correct: 0 },
-  { id: "q11", type: "short", prompt: "What's the silliest thing we've done together?" },
-  { id: "q12", type: "fill", prompt: "One thing I promise to do for you this year is:" },
+  {
+    id: 'q1',
+    type: 'mc',
+    prompt: "Where did I first meet you (when a quick treasurer handoff turned into a plan)?",
+    choices: [
+      'Theta Tau (UTK) — the treasurer handoff that turned chatty',
+      'Smoothie King (first-date vibes)',
+      'A lecture where everyone took notes but not us',
+      'An online engineering group chat'
+    ],
+    correct: 0,
+  },
+
+  {
+    id: 'q2',
+    type: 'mc',
+    prompt: "What tiny topic did I bring up that led to our many adventures?",
+    choices: [
+      'National parks & getting outside',
+      'The one perfect spreadsheet template',
+      'Whether pineapple belongs on pizza',
+      'Which ski jacket signals elite status'
+    ],
+    correct: 0,
+  },
+
+  {
+    id: 'q3',
+    type: 'mc',
+    prompt: "Which trip had the long car ride where we just clicked?",
+    choices: [
+      'Snowshoe, WV — the car ride that clicked',
+      'Park City, UT — ski-lift confessions',
+      'A Raleigh food-truck crawl gone wild',
+      'A ten-minute walk that felt like a rom-com'
+    ],
+    correct: 0,
+  },
+
+  {
+    id: 'q4',
+    type: 'mc',
+    prompt: "What did I insist you try at Smoothie King (that became legendary)?",
+    choices: [
+      'Banana Boat — the legend',
+      'The green mystery',
+      'Berry Blast with extra drama',
+      'The protein surprise'
+    ],
+    correct: 0,
+  },
+
+  {
+    id: 'q5',
+    type: 'mc',
+    prompt: "Where did I propose to you — hurricane-adjacent romance included?",
+    choices: [
+      'Grove Park Inn (Asheville) — that dramatic proposal',
+      'On a mountain trail with perfect views',
+      'At home with Ollie acting like ring security',
+      'At a restaurant with questionable lighting'
+    ],
+    correct: 0,
+  },
 ]

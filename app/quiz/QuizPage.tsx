@@ -39,6 +39,22 @@ export default function QuizPage() {
 
   const q = QUESTIONS[index]
 
+  // auto-advance when selecting an MC answer
+  useEffect(() => {
+    // noop - handled per-answer in Question if desired
+  }, [])
+
+  useEffect(() => {
+    const handler = () => {
+      // small delay so the UI updates before advancing
+      setTimeout(() => {
+        setIndex(i => Math.min(QUESTIONS.length - 1, i + 1))
+      }, 220)
+    }
+    window.addEventListener('mc-selected', handler)
+    return () => window.removeEventListener('mc-selected', handler)
+  }, [])
+
   return (
     <div className="quiz-root bg-white p-6 rounded-xl shadow-lg">
       <header className="mb-4">
