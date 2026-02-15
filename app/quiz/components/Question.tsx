@@ -7,16 +7,23 @@ type Props = {
   question: Question
   value: string
   onChange: (id: string, value: string) => void
+  map?: number[]
 }
 
-export default function Question({ question, value, onChange }: Props) {
+export default function Question({ question, value, onChange, map }: Props) {
   const handleMC = (idx: number) => {
-    onChange(question.id, String(idx))
+    const original = propsMap(idx)
+    onChange(question.id, String(original))
     // auto-advance after a short delay so the choice registers visually
     const el = document.getElementById(question.id)
     if (el) el.focus()
     const ev = new CustomEvent('mc-selected')
     window.dispatchEvent(ev)
+  }
+
+  const propsMap = (i: number) => {
+    if (Array.isArray(map) && map.length > i) return map[i]
+    return i
   }
 
   return (
@@ -25,7 +32,8 @@ export default function Question({ question, value, onChange }: Props) {
       {question.type === 'mc' && question.choices ? (
         <div className="grid gap-3">
           {question.choices.map((c, i) => {
-            const selected = String(i) === value
+            const originalIndex = propsMap(i)
+            const selected = String(originalIndex) === value
             return (
               <button
                 key={c}

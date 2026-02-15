@@ -42,6 +42,19 @@ export default function QuizPage() {
   }
 
   const q = QUESTIONS[index]
+  // create a stable randomized order per question so options shuffle each render
+  const optionMap = React.useMemo(() => {
+    if (!q.choices) return undefined
+    const arr = q.choices.map((_, i) => i)
+    // simple Fisher-Yates shuffle
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1))
+      const t = arr[i]
+      arr[i] = arr[j]
+      arr[j] = t
+    }
+    return arr
+  }, [index])
 
   // auto-advance when selecting an MC answer; if on the last question, finish
   useEffect(() => {
@@ -205,9 +218,9 @@ export default function QuizPage() {
 
   return (
     <div className="min-h-[60vh] flex items-center justify-center bg-gradient-to-b from-pink-50 via-white to-pink-100">
-      <div className="w-full max-w-xl p-6 rounded-xl shadow-lg bg-white/70 backdrop-blur-sm">
-        <Question question={q} value={answers[q.id] ?? ''} onChange={handleChange} />
+        <div className="w-full max-w-xl p-6 rounded-xl shadow-lg bg-white/70 backdrop-blur-sm">
+          <Question question={q} value={answers[q.id] ?? ''} onChange={handleChange} map={optionMap} />
+        </div>
       </div>
-    </div>
   )
 }
