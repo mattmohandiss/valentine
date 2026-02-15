@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from 'react'
 import { QUESTIONS } from './data/questions'
 import Question from './components/Question'
+import Confetti from './Confetti'
 
 const STORAGE_KEY = 'valentine-quiz-answers'
 
@@ -81,20 +82,23 @@ export default function QuizPage() {
   if (showValentine) {
     if (valAccepted) {
       return (
-        <div className="min-h-[60vh] flex items-center justify-center">
-          <div className="text-center">
-            <div className="text-6xl mb-6">YAY!!!</div>
-            <button
-              onClick={() => {
-                // restart quiz
-                setShowValentine(false)
-                setValAccepted(false)
-                restart()
-              }}
-              className="px-5 py-3 bg-pink-500 text-white rounded-full"
-            >
-              Back to start
-            </button>
+        <div className="relative">
+          <Confetti onDone={() => { /* no-op */ }} />
+          <div className="min-h-[60vh] flex items-center justify-center">
+            <div className="text-center">
+              <div className="text-6xl mb-6">YAY!!!</div>
+              <button
+                onClick={() => {
+                  // restart quiz
+                  setShowValentine(false)
+                  setValAccepted(false)
+                  restart()
+                }}
+                className="px-5 py-3 bg-pink-500 text-white rounded-full"
+              >
+                Back to start
+              </button>
+            </div>
           </div>
         </div>
       )
