@@ -78,3 +78,5 @@ body { background-image: radial-gradient(circle at 10% 10%, rgba(255,105,180,0.0
 .card-bg { background-color: #fff; }
 .animate-pulse { animation: pulse 1.6s ease-in-out infinite }
 @keyframes pulse { 0% { transform: scale(1) } 50% { transform: scale(1.03) } 100% { transform: scale(1) } }
+
+.bg-canvas { mix-blend-mode: screen; opacity: 0.85 }
