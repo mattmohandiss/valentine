@@ -11,10 +11,10 @@ export const QUESTIONS: Question[] = [
   {
     id: 'q1',
     type: 'mc',
-    prompt: "Where did I first meet you (when a quick treasurer handoff turned into a plan)?",
+    prompt: "Where did we first meet?",
     choices: [
-      'Theta Tau (UTK) — the treasurer handoff that turned chatty',
-      'Smoothie King (first-date vibes)',
+      'Theta Tau',
+      'Under a bridge',
       'A lecture where everyone took notes but not us',
       'An online engineering group chat'
     ],
@@ -24,10 +24,10 @@ export const QUESTIONS: Question[] = [
   {
     id: 'q2',
     type: 'mc',
-    prompt: "What tiny topic did I bring up that led to our many adventures?",
+    prompt: "What did I bring up that led to our many adventures?",
     choices: [
-      'National parks & getting outside',
-      'The one perfect spreadsheet template',
+      'National parks',
+      'Computers',
       'Whether pineapple belongs on pizza',
       'Which ski jacket signals elite status'
     ],
@@ -37,12 +37,12 @@ export const QUESTIONS: Question[] = [
   {
     id: 'q3',
     type: 'mc',
-    prompt: "Which trip had the long car ride where we just clicked?",
+    prompt: "What do I love most about you?",
     choices: [
-      'Snowshoe, WV — the car ride that clicked',
-      'Park City, UT — ski-lift confessions',
-      'A Raleigh food-truck crawl gone wild',
-      'A ten-minute walk that felt like a rom-com'
+      'Your ability to care for those you love',
+      'Your work ethic',
+      'Your body',
+      'The way you fall asleep on the couch'
     ],
     correct: 0,
   },
@@ -50,12 +50,12 @@ export const QUESTIONS: Question[] = [
   {
     id: 'q4',
     type: 'mc',
-    prompt: "What did I insist you try at Smoothie King (that became legendary)?",
+    prompt: "What did I insist you try at Smoothie King?",
     choices: [
-      'Banana Boat — the legend',
-      'The green mystery',
-      'Berry Blast with extra drama',
-      'The protein surprise'
+      'Banana Boat',
+      'Green Mystery',
+      'Peanutbutter with extra Ew',
+      'The Protein Surprise'
     ],
     correct: 0,
   },
@@ -63,12 +63,12 @@ export const QUESTIONS: Question[] = [
   {
     id: 'q5',
     type: 'mc',
-    prompt: "Where did I propose to you — hurricane-adjacent romance included?",
+    prompt: "Where did I propose to you?",
     choices: [
-      'Grove Park Inn (Asheville) — that dramatic proposal',
-      'On a mountain trail with perfect views',
-      'At home with Ollie acting like ring security',
-      'At a restaurant with questionable lighting'
+      'Grove Park Inn',
+      'The moon',
+      'A cave',
+      'During a Tsunami'
     ],
     correct: 0,
   },

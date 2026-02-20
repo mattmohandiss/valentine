@@ -5,10 +5,12 @@ import Question from './components/Question'
 import Confetti from './Confetti'
 
 const STORAGE_KEY = 'valentine-quiz-answers'
+const MAPS_KEY = 'valentine-quiz-option-maps'
 
 export default function QuizPage() {
   const [index, setIndex] = useState(0)
   const [answers, setAnswers] = useState<Record<string,string>>({})
+  const [maps, setMaps] = useState<Record<string, number[]>>({})
   const [finished, setFinished] = useState(false)
   const [showValentine, setShowValentine] = useState(false)
   const [valAccepted, setValAccepted] = useState(false)
@@ -21,11 +23,44 @@ export default function QuizPage() {
   useEffect(() => {
     const saved = localStorage.getItem(STORAGE_KEY)
     if (saved) setAnswers(JSON.parse(saved))
+
+    // load or initialize stable per-session option maps so shuffled order doesn't change on revisit
+    const savedMaps = localStorage.getItem(MAPS_KEY)
+    if (savedMaps) {
+      try {
+        setMaps(JSON.parse(savedMaps))
+      } catch (e) {
+        // fallthrough to generate fresh maps
+      }
+    } else {
+      const nm: Record<string, number[]> = {}
+      for (const qq of QUESTIONS) {
+        if (!qq.choices) continue
+        const arr = qq.choices.map((_, i) => i)
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1))
+          const t = arr[i]
+          arr[i] = arr[j]
+          arr[j] = t
+        }
+        nm[qq.id] = arr
+      }
+      setMaps(nm)
+    }
   }, [])
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(answers))
   }, [answers])
+
+  useEffect(() => {
+    // persist the generated maps so order is stable across reloads in the same session
+    try {
+      localStorage.setItem(MAPS_KEY, JSON.stringify(maps))
+    } catch (e) {
+      // ignore
+    }
+  }, [maps])
 
   const handleChange = (id: string, value: string) => {
     setAnswers(prev => ({ ...prev, [id]: value }))
@@ -49,19 +84,8 @@ export default function QuizPage() {
   }
 
   const q = QUESTIONS[index]
-  // create a stable randomized order per question so options shuffle each render
-  const optionMap = React.useMemo(() => {
-    if (!q.choices) return undefined
-    const arr = q.choices.map((_, i) => i)
-    // simple Fisher-Yates shuffle
-    for (let i = arr.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1))
-      const t = arr[i]
-      arr[i] = arr[j]
-      arr[j] = t
-    }
-    return arr
-  }, [index])
+  // use the per-session stable map (generated on mount) so revisiting a question preserves order
+  const optionMap = maps[q.id]
 
   // auto-advance when selecting an MC answer; if on the last question, finish
   useEffect(() => {
@@ -174,7 +198,7 @@ export default function QuizPage() {
     return (
       <div className="min-h-[60vh] flex items-center justify-center">
         <div
-          className="w-full max-w-md p-6 bg-white/90 rounded-xl text-center shadow-lg relative"
+          className="w-full max-w-md p-6 rounded-xl text-center relative"
           onMouseMove={(e) => {
             // handle card-level mouse movement for the No-button dodge
             if (!noVisible) return
@@ -232,7 +256,7 @@ export default function QuizPage() {
   if (!started) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center bg-gradient-to-b from-pink-50 via-white to-pink-100">
-        <div className="w-full max-w-xl p-8 rounded-2xl shadow-lg bg-white/80 backdrop-blur-sm text-center">
+        <div className="w-full max-w-xl p-8 rounded-2xl shadow-lg bg-transparent text-center">
           <div className="text-6xl mb-2">❤️</div>
           <h1 className="text-3xl font-semibold mb-3">For you my love</h1>
 
@@ -253,7 +277,7 @@ export default function QuizPage() {
 
   return (
     <div className="min-h-[60vh] flex items-center justify-center bg-gradient-to-b from-pink-50 via-white to-pink-100">
-      <div className="w-full max-w-xl p-6 rounded-xl shadow-lg bg-white/70 backdrop-blur-sm">
+      <div className="w-full max-w-xl p-6 rounded-xl shadow-lg bg-transparent">
         <Question question={q} value={answers[q.id] ?? ''} onChange={handleChange} map={optionMap} />
       </div>
     </div>
